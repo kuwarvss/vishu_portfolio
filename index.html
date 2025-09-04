@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      /* smooth scrolling */
+    }
+
+    /* Blackhole / Swirl Background Animation */
+    body {
+      background: radial-gradient(circle at center, #0f172a, #000);
+      overflow-x: hidden;
+    }
+
+    .blackhole {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      margin-left: -300px;
+      margin-top: -300px;
+      border-radius: 50%;
+      background: conic-gradient(from 180deg, #1e3a8a, #9333ea, #db2777, #0ea5e9, #1e3a8a);
+      animation: swirl 12s linear infinite;
+      filter: blur(80px) brightness(0.7);
+      z-index: 0;
+    }
+
+    @keyframes swirl {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      50% {
+        transform: rotate(180deg) scale(1.1);
+      }
+
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Gradient text animation */
+    .name-animate {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: nameGradient 6s ease infinite;
+    }
+
+    @keyframes nameGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .role-wrapper {
+      display: inline-block;
+      position: relative;
+      height: 1.5em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .role-wrapper span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      animation: switchRole 10s infinite;
+    }
+
+    .role-wrapper span:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .role-wrapper span:nth-child(2) {
+      animation-delay: 2s;
+    }
+
+    .role-wrapper span:nth-child(3) {
+      animation-delay: 4s;
+    }
+
+    .role-wrapper span:nth-child(4) {
+      animation-delay: 6s;
+    }
+
+    .role-wrapper span:nth-child(5) {
+      animation-delay: 8s;
+    }
+
+    @keyframes switchRole {
+      0% {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+
+      10% {
+        opacity: 1;
+        transform: translateY(0%);
+      }
+
+      30% {
+        opacity: 1;
+        transform: translateY(0%);
+      }
+
+      40% {
+        opacity: 0;
+        transform: translateY(-100%);
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 shadow-lg fixed w-full top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo -->
+      <a href="#home"
+        class="text-2xl font-extrabold text-white tracking-wide hover:scale-105 transition-transform duration-300">
+        MyPortfolio
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8 text-white font-medium">
+        <a href="#home" class="relative group">
+          Home
+          <span
+            class="absolute left-0 bottom-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#about" class="relative group">
+          About
+          <span
+            class="absolute left-0 bottom-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#projects" class="relative group">
+          Projects
+          <span
+            class="absolute left-0 bottom-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#contact" class="relative group">
+          Contact
+          <span
+            class="absolute left-0 bottom-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden">
+        <button id="menu-btn" class="text-white focus:outline-none text-2xl">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white text-gray-800 shadow-lg rounded-b-lg">
+      <a href="index.html" class="block px-6 py-2 hover:bg-gray-100">Home</a>
+      <a href="about.html" class="block px-6 py-2 hover:bg-gray-100">About</a>
+      <a href="projects.html" class="block px-6 py-2 hover:bg-gray-100">Projects</a>
+      <a href="contact.html" class="block px-6 py-2 hover:bg-gray-100">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="relative h-screen flex items-center justify-center text-white px-8">
+    <!-- Blackhole Animated Background -->
+    <div class="blackhole"></div>
+
+    <div class="hero-content container mx-auto grid md:grid-cols-2 gap-10 items-center">
+
+      <!-- Left Side: Text -->
+      <div class="text-center md:text-left">
+        <h1 class="text-5xl font-extrabold mb-4 leading-tight">
+          Hi, I'm <span class="text-blue-400 name-animate">Vishalsingh Sisodiya</span> 👋
+        </h1>
+        <p class="text-lg text-gray-300 mb-6">
+          I am a
+          <span class="roles text-blue-400 font-semibold">
+            <span>Laravel Developer,</span>
+            <span>Flutter Developer,</span>
+            <span>Figma Designer,</span>
+            <span>Canva Designer,</span>
+            <span>Video Editor</span>
+          </span>
+        </p>
+        <a href="#projects" class="relative inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-lg 
+          bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 
+          hover:from-pink-500 hover:via-orange-500 hover:to-yellow-500 
+          text-white shadow-lg transition-all duration-500 transform hover:scale-110">
+          🚀 View My Work
+        </a>
+      </div>
+
+      <!-- Right Side: Large Image -->
+      <div class="flex justify-center md:justify-end">
+        <img src="assets/images/profile.png" alt="Profile"
+          class="max-h-[80vh] w-auto rounded-2xl shadow-2xl object-cover relative z-10">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="relative h-screen flex flex-col items-center justify-center px-6 text-center text-white">
+
+    <!-- Gradient Animated Background -->
+    <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-800 to-black animate-pulse"></div>
+
+    <!-- Blur Overlay for Glow Effect -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_#1e3a8a,_transparent_50%)] opacity-40"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_#9333ea,_transparent_50%)] opacity-40">
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+      <h2 class="text-4xl font-bold mb-6">About Me</h2>
+      <p class="max-w-2xl text-lg text-gray-300">
+        I'm <span class="text-blue-400 font-semibold">Vishalsingh Sisodiya</span>, a passionate
+        <b class="text-pink-400">Full-Stack Developer</b> &
+        <b class="text-yellow-400">Creative Designer</b>.
+        I specialize in building modern, user-friendly <span class="text-blue-300">Web</span> &
+        <span class="text-green-300">Mobile Apps</span> with Laravel and Flutter,
+        while also crafting clean, engaging UI/UX designs using
+        <span class="text-purple-300">Figma</span> and <span class="text-pink-300">Canva</span>.
+        With a blend of coding and design skills, I turn ideas into visually appealing, high-performing digital
+        products.
+      </p>
+
+
+      <!-- Skills -->
+      <div class="mt-10 flex flex-wrap justify-center gap-6">
+
+        <!-- Laravel -->
+        <div class="group px-5 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-lg 
+              hover:scale-110 hover:shadow-blue-500/50 transition transform duration-300 cursor-pointer">
+          <div class="flex items-center gap-2 text-blue-300 font-semibold">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" class="w-6 h-6"
+              alt="Laravel" />
+            Laravel
+          </div>
+        </div>
+
+        <!-- Flutter -->
+        <div class="group px-5 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-lg 
+              hover:scale-110 hover:shadow-cyan-500/50 transition transform duration-300 cursor-pointer">
+          <div class="flex items-center gap-2 text-cyan-300 font-semibold">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" class="w-6 h-6"
+              alt="Flutter" />
+            Flutter
+          </div>
+        </div>
+
+        <!-- PHP -->
+        <div class="group px-5 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-lg 
+              hover:scale-110 hover:shadow-indigo-500/50 transition transform duration-300 cursor-pointer">
+          <div class="flex items-center gap-2 text-indigo-300 font-semibold">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" class="w-6 h-6"
+              alt="PHP" />
+            PHP
+          </div>
+        </div>
+
+        <!-- Firebase -->
+        <div class="group px-5 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-lg 
+              hover:scale-110 hover:shadow-yellow-500/50 transition transform duration-300 cursor-pointer">
+          <div class="flex items-center gap-2 text-yellow-300 font-semibold">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" class="w-6 h-6"
+              alt="Firebase" />
+            Firebase
+          </div>
+        </div>
+
+        <!-- MySQL -->
+        <div class="group px-5 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-lg 
+              hover:scale-110 hover:shadow-orange-500/50 transition transform duration-300 cursor-pointer">
+          <div class="flex items-center gap-2 text-orange-300 font-semibold">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="w-6 h-6"
+              alt="MySQL" />
+            MySQL
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Projects Section -->
+
+  <section id="projects"
+    class="min-h-screen py-20 bg-gradient-to-br from-gray-900 via-black to-gray-800 px-6 text-white">
+    <h2 class="text-4xl font-bold text-center mb-12">🚀 My Projects</h2>
+
+    <div class="grid md:grid-cols-3 gap-8 container mx-auto">
+
+      <!-- Card 1 -->
+      <div class="relative bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-white/20 
+             hover:scale-105 transition-transform duration-500 group overflow-hidden">
+
+        <!-- Gradient hover effect -->
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 
+               opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl blur-lg">
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10">
+          <img src="assets/images/project1.png" alt="Project 1"
+            class="rounded-lg mb-4 group-hover:opacity-90 transition">
+          <h3 class="text-2xl font-semibold text-blue-400 group-hover:text-white transition-colors duration-500">
+            Quiz System (Laravel)
+          </h3>
+          <p class="text-gray-300 mt-2">Custom quiz system with admin & student panel.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="relative bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-white/20 
+             hover:scale-105 transition-transform duration-500 group overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 
+               opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl blur-lg">
+        </div>
+
+        <div class="relative z-10">
+          <img src="assets/images/project2.png" alt="Project 2"
+            class="rounded-lg mb-4 group-hover:opacity-90 transition">
+          <h3 class="text-2xl font-semibold text-pink-400 group-hover:text-white transition-colors duration-500">
+            News App (Flutter)
+          </h3>
+          <p class="text-gray-300 mt-2">Daily updated news app with categories & search.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="relative bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-white/20 
+             hover:scale-105 transition-transform duration-500 group overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-green-500 via-teal-400 to-blue-500 
+               opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl blur-lg">
+        </div>
+
+        <div class="relative z-10">
+          <img src="assets/images/project3.png" alt="Project 3"
+            class="rounded-lg mb-4 group-hover:opacity-90 transition">
+          <h3 class="text-2xl font-semibold text-green-400 group-hover:text-white transition-colors duration-500">
+            Book Swap App
+          </h3>
+          <p class="text-gray-300 mt-2">Second-hand book buying & selling app with Firebase.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+
+
+  <section id="contact"
+    class="min-h-screen flex flex-col items-center justify-center px-6 text-center bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white">
+    <h2 class="text-4xl font-bold mb-6">📬 Contact Me</h2>
+    <p class="text-lg text-gray-300 mb-12">Let’s connect! Feel free to reach out through any of these platforms.</p>
+
+    <!-- Instead of grid, stack them vertically -->
+    <div class="flex flex-col gap-6 max-w-xl w-full">
+
+      <!-- Email -->
+      <a href="mailto:vishalsinghsisodiya50@gmail.com" class="group flex items-center gap-4 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 shadow-lg
+            hover:scale-105 hover:shadow-2xl transition-transform duration-500 relative overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 
+                  opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl"></div>
+
+        <span class="relative text-blue-400 text-3xl">📧</span>
+        <div class="relative text-left">
+          <h3 class="text-xl font-semibold">Email</h3>
+          <p class="text-gray-300">vishalsinghsisodiya50@gmail.com</p>
+        </div>
+      </a>
+
+      <!-- Phone -->
+      <a href="tel:+917477228680" class="group flex items-center gap-4 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 shadow-lg
+            hover:scale-105 hover:shadow-2xl transition-transform duration-500 relative overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 
+                  opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl"></div>
+
+        <span class="relative text-green-400 text-3xl">📱</span>
+        <div class="relative text-left">
+          <h3 class="text-xl font-semibold">Phone</h3>
+          <p class="text-gray-300">+91 7477228680</p>
+        </div>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/vishalsingh-sisodiya-b59741213" target="_blank" class="group flex items-center gap-4 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 shadow-lg
+            hover:scale-105 hover:shadow-2xl transition-transform duration-500 relative overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 
+                  opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl"></div>
+
+        <span class="relative text-blue-500 text-3xl">🔗</span>
+        <div class="relative text-left">
+          <h3 class="text-xl font-semibold">LinkedIn</h3>
+          <p class="text-gray-300">linkedin</p>
+        </div>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/kuwarvss" target="_blank" class="group flex items-center gap-4 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 shadow-lg
+            hover:scale-105 hover:shadow-2xl transition-transform duration-500 relative overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 
+                  opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl"></div>
+
+        <span class="relative text-gray-400 text-3xl">💻</span>
+        <div class="relative text-left">
+          <h3 class="text-xl font-semibold">GitHub</h3>
+          <p class="text-gray-300">github</p>
+        </div>
+      </a>
+
+      <!-- Resume -->
+      <a href="https://drive.google.com/file/d/1owa025kVHIYC3fnU0-h1_XiLcEA5ch77/view?usp=sharing" target="_blank"
+        class="group flex items-center gap-4 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 shadow-lg
+            hover:scale-105 hover:shadow-2xl transition-transform duration-500 relative overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 
+                  opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl"></div>
+
+        <span class="relative text-white text-3xl">📄</span>
+        <div class="relative text-left">
+          <h3 class="text-xl font-semibold">Resume</h3>
+          <p class="text-gray-100">View / Download</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-4">
+    <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+  </footer>
+
+  <!-- Script for Mobile Menu -->
+  <script>
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  </script>
+
+</body>
+
+</html>
